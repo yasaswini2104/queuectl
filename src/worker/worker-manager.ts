@@ -23,7 +23,7 @@ export function spawnWorkers(count: number, dbPath: string): ChildProcess[] {
         VALUES (?, ?, datetime('now'), 'active')
       `).run(child.pid, child.pid);
     }
-    
+
     children.push(child);
   }
   
