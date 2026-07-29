@@ -4,9 +4,10 @@ import { enqueueJob } from '../../queue/queue-service';
 
 export function registerEnqueueCommand(program: Command) {
   program
-    .command('enqueue <json>')
+    .command('enqueue <json...>')
     .description('Enqueue a new job from a JSON string')
-    .action((jsonStr: string) => {
+    .action((jsonArgs: string[]) => {
+      const jsonStr = jsonArgs.join(' ');
       let input;
       try {
         input = JSON.parse(jsonStr);
